@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Login Screen -->
+    <string name="auth_app_title">Agenda Foco</string>
+    <string name="auth_login_subtitle">Tu agenda con mecánicas RPG para enfocarte</string>
+    <string name="auth_email_hint">Correo electrónico</string>
+    <string name="auth_password_hint">Contraseña</string>
+    <string name="auth_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="auth_login_button">Iniciar sesión</string>
+    <string name="auth_to_signup">¿No tienes cuenta? Regístrate</string>
+
+    <!-- Sign Up Screen -->
+    <string name="auth_signup_title">Crear cuenta</string>
+    <string name="auth_signup_subtitle">Comienza tu aventura y sube de nivel cada día</string>
+    <string name="auth_name_hint">Nombre</string>
+    <string name="auth_confirm_password_hint">Confirmar contraseña</string>
+    <string name="auth_signup_button">Crear cuenta</string>
+    <string name="auth_to_login">¿Ya tienes cuenta? Inicia sesión</string>
+</resources>

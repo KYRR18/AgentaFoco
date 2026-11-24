@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    app:cardBackgroundColor="@color/e4_surface_variant"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/iv_reward_icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_reward_gift"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_reward_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:textColor="@color/e4_secondary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/btn_reward_delete"
+                app:layout_constraintStart_toEndOf="@id/iv_reward_icon"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Café especial" />
+
+            <TextView
+                android:id="@+id/tv_reward_cost"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginEnd="8dp"
+                android:textColor="@color/e4_on_surface"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toStartOf="@id/btn_reward_delete"
+                app:layout_constraintStart_toEndOf="@id/iv_reward_icon"
+                app:layout_constraintTop_toBottomOf="@id/tv_reward_title"
+                tools:text="50 de oro" />
+
+            <ImageButton
+                android:id="@+id/btn_reward_delete"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/reward_delete_cd"
+                android:src="@drawable/ic_delete"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/e4_on_surface" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="12dp"
+            android:background="@color/e4_outline_variant" />
+
+        <TextView
+            android:id="@+id/tv_reward_times_redeemed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:textColor="@color/e4_on_surface_variant"
+            android:textSize="12sp"
+            tools:text="Canjeada 2 veces" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_reward_redeem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/reward_redeem_button"
+            android:textColor="@color/e4_navy"
+            app:backgroundTint="@color/e4_amber" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

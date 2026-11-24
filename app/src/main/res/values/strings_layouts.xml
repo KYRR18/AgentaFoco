@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation -->
+    <string name="nav_heroe">Héroe</string>
+    <string name="nav_misiones">Misiones</string>
+    <string name="nav_tienda">Tienda</string>
+    <string name="nav_estadisticas">Estadísticas</string>
+    <string name="nav_ajustes">Ajustes</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_create">Crear</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_edit">Editar</string>
+
+    <!-- Hero screen (CharacterScreen) -->
+    <string name="hero_heading">Héroe</string>
+    <string name="hero_edit_name">Cambiar nombre</string>
+    <string name="hero_default_name">Aventurero</string>
+    <string name="hero_title_novice">Novato</string>
+    <string name="hero_level">Nivel</string>
+    <string name="hero_gold">Oro</string>
+    <string name="hero_hp_label">Vida (HP)</string>
+    <string name="hero_xp_label">Experiencia (XP)</string>
+    <string name="hero_best_streak">Mejor racha activa</string>
+    <string name="hero_active_streaks">Rachas activas</string>
+    <string name="hero_no_streaks_title">Sin rachas activas</string>
+    <string name="hero_no_streaks_desc">Completa una misión para empezar una racha.</string>
+    <string name="hero_today_usage">Uso de hoy</string>
+    <string name="dialog_edit_name_hint">Nombre del héroe</string>
+    <string name="dialog_edit_name_helper">Máximo 24 caracteres</string>
+
+    <!-- Permissions -->
+    <string name="perm_usage_title">Acceso de uso</string>
+    <string name="perm_usage_desc">Permite medir el tiempo en tus apps para registrar tus límites diarios.</string>
+    <string name="perm_usage_button">Conceder acceso</string>
+    <string name="perm_notif_title">Activa las notificaciones</string>
+    <string name="perm_notif_desc">Recibe avisos al acercarte a un límite o superarlo.</string>
+    <string name="perm_notif_button">Permitir</string>
+    <string name="perm_status_granted">Concedido</string>
+    <string name="perm_status_pending">Pendiente</string>
+
+    <!-- Quests screen (QuestsScreen) -->
+    <string name="quests_heading">Misiones</string>
+    <string name="quests_subtitle">Registra hábitos y pon límites diarios a tus apps.</string>
+    <string name="quests_new_button">Nueva misión</string>
+    <string name="quests_empty_title">Sin misiones</string>
+    <string name="quests_empty_desc">Crea tu primera misión para empezar a ganar experiencia y oro.</string>
+    <string name="quest_type_app_limit">Límite de app</string>
+    <string name="quest_type_habit">Hábito</string>
+    <string name="quest_options">Opciones de misión</string>
+    <string name="quest_complete_button">Completar</string>
+    <string name="quest_completed_today">Completada hoy</string>
+    <string name="quest_failed_today">Límite superado hoy</string>
+    <string name="quest_paused">En pausa</string>
+    <string name="quest_usage_fallback">Uso de la app</string>
+
+    <!-- Quest dialog -->
+    <string name="dialog_quest_new_title">Nueva misión</string>
+    <string name="dialog_quest_edit_title">Editar misión</string>
+    <string name="dialog_quest_field_title">Título</string>
+    <string name="dialog_quest_select_app">Selecciona una app</string>
+    <string name="dialog_quest_search_app">Buscar app</string>
+    <string name="dialog_quest_no_apps">No hay apps que coincidan.</string>
+    <string name="dialog_quest_daily_limit">Límite diario (min)</string>
+    <string name="dialog_quest_preset_15">15 min</string>
+    <string name="dialog_quest_preset_30">30 min</string>
+    <string name="dialog_quest_preset_60">60 min</string>
+    <string name="dialog_quest_preset_120">120 min</string>
+    <string name="dialog_quest_xp_reward">XP de recompensa</string>
+    <string name="dialog_quest_hp_penalty">Penalización de HP</string>
+    <string name="dialog_quest_notif_cd">Notificaciones de la misión</string>
+
+    <!-- Rewards screen (RewardsScreen) -->
+    <string name="rewards_heading">Tienda</string>
+    <string name="rewards_subtitle">Canjea el oro de tus misiones por recompensas que tú elijas.</string>
+    <string name="rewards_balance_label">Saldo</string>
+    <string name="rewards_loading_balance">Cargando saldo…</string>
+    <string name="rewards_new_button">Nueva recompensa</string>
+    <string name="rewards_empty_title">Sin recompensas</string>
+    <string name="rewards_empty_desc">Añade algo que quieras disfrutar y ponle un precio en oro.</string>
+    <string name="reward_delete_cd">Eliminar recompensa</string>
+    <string name="reward_redeem_button">Canjear</string>
+
+    <!-- Reward dialog -->
+    <string name="dialog_reward_name">Nombre</string>
+    <string name="dialog_reward_cost">Precio en oro</string>
+    <string name="dialog_reward_icon_label">Icono</string>
+    <string name="reward_icon_gift">Regalo</string>
+    <string name="reward_icon_controller">Videojuegos</string>
+    <string name="reward_icon_tv">Televisión</string>
+    <string name="reward_icon_cake">Postre</string>
+    <string name="reward_icon_book">Libro</string>
+    <string name="reward_icon_coffee">Café</string>
+    <string name="reward_icon_headphones">Música</string>
+    <string name="reward_icon_star">Estrella</string>
+
+    <!-- Stats screen (StatsScreen) -->
+    <string name="stats_heading">Estadísticas</string>
+    <string name="stats_subtitle">Últimos 7 días</string>
+    <string name="stats_empty_title">Sin actividad</string>
+    <string name="stats_empty_desc">Completa una misión o registra el uso de una app.</string>
+    <string name="stats_app_time_title">Tiempo en apps</string>
+    <string name="stats_app_time_caption">Uso registrado en misiones con límite de app.</string>
+    <string name="stats_quests_title">Misiones</string>
+    <string name="stats_quests_completed">Completadas</string>
+    <string name="stats_quests_failed">Fallidas</string>
+    <string name="stats_balance_title">Balance semanal</string>
+    <string name="stats_chart_zero">0</string>
+
+    <!-- Settings screen (SettingsScreen) -->
+    <string name="settings_heading">Ajustes</string>
+    <string name="settings_guardian_title">Modo guardián</string>
+    <string name="settings_guardian_desc">Revisa tus límites con mayor frecuencia mientras el modo esté activo.</string>
+    <string name="settings_guardian_usage_note">Necesita acceso de uso para medir el tiempo en tus apps.</string>
+    <string name="settings_permissions_title">Permisos</string>
+    <string name="settings_notif_title">Notificaciones</string>
+    <string name="settings_allow_notif">Permitir notificaciones</string>
+    <string name="settings_open_notif">Abrir ajustes de notificaciones</string>
+    <string name="settings_check_usage_now">Revisar uso ahora</string>
+    <string name="settings_rules_title">Reglas del reino</string>
+    <string name="settings_rule_1">Cumple tus misiones para ganar XP y oro y aumentar tu racha.</string>
+    <string name="settings_rule_2">Si superas un límite diario, pierdes HP y se rompe la racha de esa misión.</string>
+    <string name="settings_rule_3">Marca los hábitos como completados una vez al día.</string>
+    <string name="settings_rule_4">Cada nivel requiere 100 × nivel de XP. Si la vida llega a cero, pierdes un nivel.</string>
+</resources>
