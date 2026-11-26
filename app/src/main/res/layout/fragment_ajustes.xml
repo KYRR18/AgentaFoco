@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/e4_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/layout_space_24">
+
+        <TextView
+            android:id="@+id/tv_settings_heading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_heading"
+            style="@style/LayoutTitleScreen"
+            android:accessibilityHeading="true" />
+
+        <!-- Guardian Mode Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_settings_guardian"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            style="@style/LayoutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/layout_space_24">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/layout_touch_target_min"
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/layout_space_8">
+
+                    <ImageView
+                        android:layout_width="@dimen/layout_size_24"
+                        android:layout_height="@dimen/layout_size_24"
+                        android:contentDescription="@string/hero_heading"
+                        android:src="@drawable/ic_nav_heroe"
+                        app:tint="@color/e4_secondary"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:layout_width="@dimen/layout_size_0"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/layout_space_8"
+                        android:layout_weight="1"
+                        android:text="@string/settings_guardian_title"
+                        android:textColor="@color/e4_secondary"
+                        style="@style/LayoutTitleSection" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switch_guardian_mode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/settings_guardian_title"
+                        android:minWidth="@dimen/layout_touch_target_min"
+                        android:minHeight="@dimen/layout_touch_target_min" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:text="@string/settings_guardian_desc"
+                    android:textColor="@color/e4_on_surface"
+                    android:textSize="@dimen/layout_text_16" />
+
+                <TextView
+                    android:id="@+id/tv_guardian_usage_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:text="@string/settings_guardian_usage_note"
+                    android:textColor="@color/e4_on_surface_variant"
+                    android:textSize="@dimen/layout_text_14" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Permissions Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_settings_permissions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            style="@style/LayoutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/layout_space_24">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_permissions_title"
+                    android:textColor="@color/e4_secondary"
+                    style="@style/LayoutTitleSection" />
+
+                <!-- Usage Access -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/layout_size_24"
+                        android:layout_height="@dimen/layout_size_24"
+                        android:contentDescription="@string/layout_icon_app_usage"
+                        android:src="@drawable/ic_phone"
+                        app:tint="@color/e4_secondary"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:layout_width="@dimen/layout_size_0"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/layout_space_8"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/perm_usage_title"
+                            android:textColor="@color/e4_on_surface"
+                            style="@style/LayoutTitleSection" />
+
+                        <TextView
+                            android:id="@+id/tv_perm_usage_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/perm_status_pending"
+                            android:textColor="@color/e4_on_surface_variant"
+                            android:textSize="@dimen/layout_text_12"
+                            tools:text="@string/perm_status_pending" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_settings_grant_usage"
+                    style="@style/LayoutButtonOutlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:text="@string/perm_usage_button" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/layout_size_1"
+                    android:layout_marginVertical="@dimen/layout_space_16"
+                    android:background="@color/e4_outline_variant"
+                    android:importantForAccessibility="no" />
+
+                <!-- Notifications -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/layout_size_24"
+                        android:layout_height="@dimen/layout_size_24"
+                        android:contentDescription="@string/settings_notif_title"
+                        android:src="@drawable/ic_notifications"
+                        app:tint="@color/e4_secondary"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:layout_width="@dimen/layout_size_0"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/layout_space_8"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_notif_title"
+                            android:textColor="@color/e4_on_surface"
+                            style="@style/LayoutTitleSection" />
+
+                        <TextView
+                            android:id="@+id/tv_perm_notif_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/perm_status_pending"
+                            android:textColor="@color/e4_on_surface_variant"
+                            android:textSize="@dimen/layout_text_12"
+                            tools:text="@string/perm_status_pending" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_settings_allow_notif"
+                    style="@style/LayoutButtonOutlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:text="@string/settings_allow_notif" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_settings_open_notif"
+                    style="@style/LayoutButtonText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_8"
+                    android:text="@string/settings_open_notif" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Check Usage Now Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_check_usage_now"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:text="@string/settings_check_usage_now"
+            style="@style/LayoutButtonPrimary" />
+
+        <!-- Kingdom Rules Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_settings_rules"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            style="@style/LayoutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/layout_space_24">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_rules_title"
+                    android:textColor="@color/e4_secondary"
+                    style="@style/LayoutTitleSection" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/layout_size_1"
+                    android:layout_marginVertical="@dimen/layout_space_16"
+                    android:background="@color/e4_outline_variant"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_rule_1"
+                    android:textColor="@color/e4_on_surface"
+                    android:textSize="@dimen/layout_text_16" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:text="@string/settings_rule_2"
+                    android:textColor="@color/e4_on_surface"
+                    android:textSize="@dimen/layout_text_16" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:text="@string/settings_rule_3"
+                    android:textColor="@color/e4_on_surface"
+                    android:textSize="@dimen/layout_text_16" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:text="@string/settings_rule_4"
+                    android:textColor="@color/e4_on_surface"
+                    android:textSize="@dimen/layout_text_16" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

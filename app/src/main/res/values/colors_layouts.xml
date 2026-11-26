@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette from Theme.kt (E4Colors / LightColors) -->
+    <color name="e4_navy">#FF0B2A5B</color>
+    <color name="e4_navy_deep">#FF0F3268</color>
+    <color name="e4_ink">#FF1F2D3D</color>
+    <color name="e4_slate">#FF5B6B7C</color>
+    <color name="e4_blue">#FF0079BF</color>
+    <color name="e4_amber">#FFF5A623</color>
+    <color name="e4_pale_blue">#FFEAF2FB</color>
+    <color name="e4_light_blue">#FFCADCFC</color>
+    <color name="e4_success">#FF2E8B57</color>
+    <color name="e4_danger">#FFC0392B</color>
+    <color name="e4_white">#FFFFFFFF</color>
+
+    <!-- Semantic tokens (Light) -->
+    <color name="e4_background">#FFFFFFFF</color>
+    <color name="e4_surface">#FFFFFFFF</color>
+    <color name="e4_surface_variant">#FFEAF2FB</color>
+    <color name="e4_primary">#FF0B2A5B</color>
+    <color name="e4_secondary">#FF0079BF</color>
+    <color name="e4_on_surface">#FF1F2D3D</color>
+    <color name="e4_on_surface_variant">#FF5B6B7C</color>
+    <color name="e4_outline_variant">#FFCADCFC</color>
+    <color name="e4_error">#FFC0392B</color>
+</resources>

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/e4_pale_blue"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/layout_space_24">
+
+        <TextView
+            android:id="@+id/tv_dialog_quest_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_quest_new_title"
+            style="@style/LayoutTitleDialog"
+            android:accessibilityHeading="true" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_quest_title"
+            style="@style/LayoutInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:hint="@string/dialog_quest_field_title"
+            app:helperText="@string/layout_helper_quest_title"
+            tools:error="@string/layout_field_error">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_quest_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:minWidth="@dimen/layout_touch_target_min"
+                android:minHeight="@dimen/layout_touch_target_min"
+                android:importantForAutofill="no"
+                android:imeOptions="actionNext"
+                tools:text="@string/layout_preview_quest_title" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_quest_type"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_type_app_limit"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/quest_type_app_limit"
+                android:minWidth="@dimen/layout_touch_target_min"
+                android:minHeight="@dimen/layout_touch_target_min"
+                app:ensureMinTouchTargetSize="true"
+                app:chipMinTouchTargetSize="@dimen/layout_touch_target_min" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_type_habit"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/quest_type_habit"
+                android:minWidth="@dimen/layout_touch_target_min"
+                android:minHeight="@dimen/layout_touch_target_min"
+                app:ensureMinTouchTargetSize="true"
+                app:chipMinTouchTargetSize="@dimen/layout_touch_target_min" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- App-limit specific fields -->
+        <LinearLayout
+            android:id="@+id/section_app_limit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_selected_app"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dialog_quest_select_app"
+                android:textColor="@color/e4_on_surface"
+                android:textSize="@dimen/layout_text_14"
+                style="@style/LayoutTitleSection" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_search_app"
+                style="@style/LayoutInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/layout_space_8"
+                android:hint="@string/dialog_quest_search_app"
+                app:helperText="@string/layout_helper_search_app"
+                tools:error="@string/layout_field_error">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_search_app"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:minWidth="@dimen/layout_touch_target_min"
+                    android:minHeight="@dimen/layout_touch_target_min"
+                    android:importantForAutofill="no"
+                    android:imeOptions="actionSearch"
+                    tools:text="@string/layout_preview_search_app" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progress_apps_loading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/layout_space_8"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/e4_secondary"
+                app:trackColor="@color/e4_light_blue" />
+
+            <TextView
+                android:id="@+id/tv_apps_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/layout_space_8"
+                android:text="@string/dialog_quest_no_apps"
+                android:textColor="@color/e4_on_surface_variant"
+                android:textSize="@dimen/layout_text_12"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_apps_picker"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/layout_size_152"
+                android:layout_marginTop="@dimen/layout_space_8"
+                tools:itemCount="3"
+                tools:listitem="@android:layout/simple_list_item_1"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_daily_limit"
+                style="@style/LayoutInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/layout_space_8"
+                android:hint="@string/dialog_quest_daily_limit"
+                app:helperText="@string/layout_helper_daily_limit"
+                tools:error="@string/layout_field_error">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_daily_limit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:minWidth="@dimen/layout_touch_target_min"
+                    android:minHeight="@dimen/layout_touch_target_min"
+                    android:importantForAutofill="no"
+                    android:imeOptions="actionNext"
+                    tools:text="@string/layout_preview_daily_limit" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_limit_presets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/layout_space_8">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_limit_15"
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dialog_quest_preset_15"
+                    android:textColor="@color/e4_navy"
+                    app:chipBackgroundColor="@color/e4_amber"
+                    app:chipStrokeWidth="@dimen/layout_stroke_0"
+                    android:minWidth="@dimen/layout_touch_target_min"
+                    android:minHeight="@dimen/layout_touch_target_min"
+                    app:ensureMinTouchTargetSize="true"
+                    app:chipMinTouchTargetSize="@dimen/layout_touch_target_min" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_limit_30"
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dialog_quest_preset_30"
+                    android:textColor="@color/e4_navy"
+                    app:chipBackgroundColor="@color/e4_amber"
+                    app:chipStrokeWidth="@dimen/layout_stroke_0"
+                    android:minWidth="@dimen/layout_touch_target_min"
+                    android:minHeight="@dimen/layout_touch_target_min"
+                    app:ensureMinTouchTargetSize="true"
+                    app:chipMinTouchTargetSize="@dimen/layout_touch_target_min" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_limit_60"
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dialog_quest_preset_60"
+                    android:textColor="@color/e4_navy"
+                    app:chipBackgroundColor="@color/e4_amber"
+                    app:chipStrokeWidth="@dimen/layout_stroke_0"
+                    android:minWidth="@dimen/layout_touch_target_min"
+                    android:minHeight="@dimen/layout_touch_target_min"
+                    app:ensureMinTouchTargetSize="true"
+                    app:chipMinTouchTargetSize="@dimen/layout_touch_target_min" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_limit_120"
+                    style="@style/Widget.Material3.Chip.Assist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dialog_quest_preset_120"
+                    android:textColor="@color/e4_navy"
+                    app:chipBackgroundColor="@color/e4_amber"
+                    app:chipStrokeWidth="@dimen/layout_stroke_0"
+                    android:minWidth="@dimen/layout_touch_target_min"
+                    android:minHeight="@dimen/layout_touch_target_min"
+                    app:ensureMinTouchTargetSize="true"
+                    app:chipMinTouchTargetSize="@dimen/layout_touch_target_min" />
+            </com.google.android.material.chip.ChipGroup>
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_xp_reward"
+            style="@style/LayoutInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:hint="@string/dialog_quest_xp_reward"
+            app:helperText="@string/layout_helper_xp_reward"
+            tools:error="@string/layout_field_error">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_xp_reward"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:minWidth="@dimen/layout_touch_target_min"
+                android:minHeight="@dimen/layout_touch_target_min"
+                android:importantForAutofill="no"
+                android:imeOptions="actionNext"
+                tools:text="@string/layout_preview_xp_reward" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:id="@+id/section_app_limit_extra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:orientation="vertical">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_hp_penalty"
+                style="@style/LayoutInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/dialog_quest_hp_penalty"
+                app:helperText="@string/layout_helper_hp_penalty"
+                tools:error="@string/layout_field_error">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_hp_penalty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:minWidth="@dimen/layout_touch_target_min"
+                    android:minHeight="@dimen/layout_touch_target_min"
+                    android:importantForAutofill="no"
+                    android:imeOptions="actionDone"
+                    tools:text="@string/layout_preview_hp_penalty" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/layout_space_8"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="@dimen/layout_size_0"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_notif_title"
+                    android:textColor="@color/e4_on_surface"
+                    android:textSize="@dimen/layout_text_16" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_quest_notifications"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:contentDescription="@string/dialog_quest_notif_cd"
+                    android:minWidth="@dimen/layout_touch_target_min"
+                    android:minHeight="@dimen/layout_touch_target_min" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_24"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_dialog_quest_cancel"
+                style="@style/LayoutButtonText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_cancel" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_dialog_quest_save"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/layout_space_8"
+                android:text="@string/action_save"
+                style="@style/LayoutButtonPrimary" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

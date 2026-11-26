@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/e4_pale_blue"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/layout_space_24">
+
+        <TextView
+            android:id="@+id/tv_dialog_reward_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/rewards_new_button"
+            style="@style/LayoutTitleDialog"
+            android:accessibilityHeading="true" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_reward_name"
+            style="@style/LayoutInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:hint="@string/dialog_reward_name"
+            app:helperText="@string/layout_helper_reward_name"
+            tools:error="@string/layout_field_error">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_reward_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:minWidth="@dimen/layout_touch_target_min"
+                android:minHeight="@dimen/layout_touch_target_min"
+                android:importantForAutofill="no"
+                android:imeOptions="actionNext"
+                tools:text="@string/layout_preview_reward_name" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_reward_cost"
+            style="@style/LayoutInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:hint="@string/dialog_reward_cost"
+            app:helperText="@string/layout_helper_reward_cost"
+            tools:error="@string/layout_field_error">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_reward_cost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:minWidth="@dimen/layout_touch_target_min"
+                android:minHeight="@dimen/layout_touch_target_min"
+                android:importantForAutofill="no"
+                android:imeOptions="actionDone"
+                tools:text="@string/layout_preview_xp_reward" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:text="@string/dialog_reward_icon_label"
+            android:textColor="@color/e4_on_surface"
+            android:textSize="@dimen/layout_text_14"
+            style="@style/LayoutTitleSection" />
+
+        <GridLayout
+            android:id="@+id/grid_reward_icons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:columnCount="4"
+            android:rowCount="2"
+            android:useDefaultMargins="false">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/icon_option_gift"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_size_56"
+                android:layout_columnWeight="1"
+                style="@style/LayoutIconOption"
+                android:contentDescription="@string/reward_icon_gift"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:layout_marginBottom="@dimen/layout_space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_40"
+                    android:layout_height="@dimen/layout_size_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/reward_icon_gift"
+                    android:src="@drawable/ic_reward_gift"
+                    android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/icon_option_controller"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_size_56"
+                android:layout_columnWeight="1"
+                style="@style/LayoutIconOption"
+                android:contentDescription="@string/reward_icon_controller"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:layout_marginBottom="@dimen/layout_space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_40"
+                    android:layout_height="@dimen/layout_size_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/reward_icon_controller"
+                    android:src="@drawable/ic_reward_controller"
+                    android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/icon_option_tv"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_size_56"
+                android:layout_columnWeight="1"
+                style="@style/LayoutIconOption"
+                android:contentDescription="@string/reward_icon_tv"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:layout_marginBottom="@dimen/layout_space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_40"
+                    android:layout_height="@dimen/layout_size_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/reward_icon_tv"
+                    android:src="@drawable/ic_reward_tv"
+                    android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/icon_option_cake"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_size_56"
+                android:layout_columnWeight="1"
+                style="@style/LayoutIconOption"
+                android:contentDescription="@string/reward_icon_cake"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:layout_marginBottom="@dimen/layout_space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_40"
+                    android:layout_height="@dimen/layout_size_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/reward_icon_cake"
+                    android:src="@drawable/ic_reward_cake"
+                    android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/icon_option_book"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_size_56"
+                android:layout_columnWeight="1"
+                style="@style/LayoutIconOption"
+                android:contentDescription="@string/reward_icon_book"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:layout_marginBottom="@dimen/layout_space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_40"
+                    android:layout_height="@dimen/layout_size_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/reward_icon_book"
+                    android:src="@drawable/ic_reward_book"
+                    android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/icon_option_coffee"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_size_56"
+                android:layout_columnWeight="1"
+                style="@style/LayoutIconOption"
+                android:contentDescription="@string/reward_icon_coffee"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:layout_marginBottom="@dimen/layout_space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_40"
+                    android:layout_height="@dimen/layout_size_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/reward_icon_coffee"
+                    android:src="@drawable/ic_reward_coffee"
+                    android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/icon_option_headphones"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_size_56"
+                android:layout_columnWeight="1"
+                style="@style/LayoutIconOption"
+                android:contentDescription="@string/reward_icon_headphones"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:layout_marginBottom="@dimen/layout_space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_40"
+                    android:layout_height="@dimen/layout_size_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/reward_icon_headphones"
+                    android:src="@drawable/ic_reward_headphones"
+                    android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/icon_option_star"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_size_56"
+                android:layout_columnWeight="1"
+                style="@style/LayoutIconOption"
+                android:contentDescription="@string/reward_icon_star"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:layout_marginBottom="@dimen/layout_space_8">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_40"
+                    android:layout_height="@dimen/layout_size_40"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/reward_icon_star"
+                    android:src="@drawable/ic_reward_star"
+                    android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+        </GridLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_24"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_dialog_reward_cancel"
+                style="@style/LayoutButtonText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/action_cancel" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_dialog_reward_create"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/layout_space_8"
+                android:text="@string/action_create"
+                style="@style/LayoutButtonPrimary" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

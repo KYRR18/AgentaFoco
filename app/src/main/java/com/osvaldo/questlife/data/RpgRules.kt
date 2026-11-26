@@ -7,7 +7,10 @@ object RpgRules {
     fun streakBonus(streak: Int): Int = minOf(streak, 7) * 5
 
     data class CompleteResult(val player: PlayerStats, val newStreak: Int, val leveledUp: Boolean)
-    data class FailResult(val player: PlayerStats, val defeated: Boolean)
+    data class FailResult(val player: PlayerStats, val defeated: Boolean, val hpLost: Int)
+
+    fun applyRedeem(player: PlayerStats, costGold: Int): PlayerStats? =
+        if (costGold in 0..player.gold) player.copy(gold = player.gold - costGold) else null
 
     /** newStreak = racha ya incrementada de la misión. */
     fun applyComplete(player: PlayerStats, xpReward: Int, newStreak: Int): CompleteResult {
@@ -35,11 +38,13 @@ object RpgRules {
 
     fun applyFail(player: PlayerStats, hpPenalty: Int): FailResult {
         val hp = player.hp - hpPenalty
-        if (hp > 0) return FailResult(player.copy(hp = hp), false)
+        val hpLost = minOf(player.hp, hpPenalty).coerceAtLeast(0)
+        if (hp > 0) return FailResult(player.copy(hp = hp), false, hpLost)
         // Derrota: HP a la mitad y pierde un nivel (mínimo 1).
         return FailResult(
             player.copy(hp = player.maxHp / 2, level = maxOf(1, player.level - 1), xp = 0),
             true,
+            hpLost,
         )
     }
 }

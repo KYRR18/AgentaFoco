@@ -1,29 +1,33 @@
 package com.osvaldo.questlife.ui
 
-import androidx.compose.foundation.Canvas
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.osvaldo.questlife.data.PlayerStats
-import com.osvaldo.questlife.data.Quest
 import com.osvaldo.questlife.data.QuestType
-import com.osvaldo.questlife.ui.theme.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
+import com.osvaldo.questlife.data.RpgRules
+import kotlinx.coroutines.launch
 
-fun titleForLevel(level: Int): String = when {
+private val CoverNavy = Color(0xFF0B2A5B)
+private val CoverSubtitle = Color(0xFFCADCFC)
+
+private fun titleForLevel(level: Int): String = when {
     level >= 20 -> "Leyenda"
     level >= 12 -> "Paladín"
     level >= 6 -> "Caballero"
@@ -31,126 +35,177 @@ fun titleForLevel(level: Int): String = when {
     else -> "Novato"
 }
 
-fun usageColor(fraction: Float): Color = when {
-    fraction > 1f -> HpRed
-    fraction >= 0.8f -> Amber
-    else -> OkGreen
-}
-
-@Composable
-fun Emblem(level: Int, modifier: Modifier = Modifier) {
-    val tier = when { level >= 20 -> 4; level >= 12 -> 3; level >= 6 -> 2; level >= 3 -> 1; else -> 0 }
-    val gold = MaterialTheme.colorScheme.primary
-    val fill = MaterialTheme.colorScheme.primaryContainer
-    Canvas(modifier.size(96.dp)) {
-        val w = size.width; val h = size.height
-        val shield = Path().apply {
-            moveTo(w * 0.1f, h * 0.1f); lineTo(w * 0.9f, h * 0.1f)
-            lineTo(w * 0.9f, h * 0.55f)
-            quadraticTo(w * 0.9f, h * 0.85f, w * 0.5f, h * 0.97f)
-            quadraticTo(w * 0.1f, h * 0.85f, w * 0.1f, h * 0.55f); close()
-        }
-        drawPath(shield, fill)
-        drawPath(shield, gold, style = Stroke(width = 5f + tier * 2f))
-        // estrellas = tier + 1
-        val n = tier + 1
-        val r = w * 0.07f
-        for (i in 0 until n) {
-            val cx = w * (0.5f + (i - (n - 1) / 2f) * 0.17f)
-            val star = Path()
-            for (k in 0 until 10) {
-                val rad = if (k % 2 == 0) r * 1.6f else r * 0.7f
-                val a = Math.PI / 5 * k - Math.PI / 2
-                val p = Offset(cx + (rad * Math.cos(a)).toFloat(), h * 0.38f + (rad * Math.sin(a)).toFloat())
-                if (k == 0) star.moveTo(p.x, p.y) else star.lineTo(p.x, p.y)
-            }
-            star.close(); drawPath(star, gold)
-        }
-        // espada
-        drawLine(gold, Offset(w * 0.5f, h * 0.5f), Offset(w * 0.5f, h * 0.82f), strokeWidth = 6f)
-        drawLine(gold, Offset(w * 0.4f, h * 0.58f), Offset(w * 0.6f, h * 0.58f), strokeWidth = 6f)
-    }
-}
+private fun streakDuration(days: Int): String = if (days == 1) "1 día" else "$days días"
 
 @Composable
 fun CharacterScreen() {
-    val repo = repo()
-    val reader = usageReader()
+    val repository = repo()
+    val scope = rememberCoroutineScope()
     val perms = rememberPermState()
-    val player by repo.observePlayer().collectAsStateWithLifecycle(PlayerStats())
-    val quests by repo.observeQuests().collectAsStateWithLifecycle(emptyList<Quest>())
-    var usage by remember { mutableStateOf(mapOf<String, Int>()) }
-    val limitQuests = quests.filter { it.type == QuestType.APP_LIMIT && it.active && it.targetPackage != null }
-    val pkgs = limitQuests.mapNotNull { it.targetPackage }
-    LaunchedEffect(pkgs, perms.usage) {
-        while (true) {
-            usage = withContext(Dispatchers.IO) {
-                if (perms.usage) pkgs.associateWith { reader.minutesUsedToday(it) } else emptyMap()
+    val player by remember(repository) { repository.observePlayer() }.collectAsStateWithLifecycle(null)
+    val quests by remember(repository) { repository.observeQuests() }.collectAsStateWithLifecycle(emptyList())
+    val usage by remember(repository) { repository.observeTodayUsage() }.collectAsStateWithLifecycle(emptyMap())
+    var editing by rememberSaveable { mutableStateOf(false) }
+    var draft by rememberSaveable { mutableStateOf("") }
+
+    val streaks = quests.filter { it.active && it.streakDays > 0 }.sortedByDescending { it.streakDays }
+    val limits = quests.filter { it.active && it.type == QuestType.APP_LIMIT }
+    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+        item { HeroQuestHeading("Héroe") }
+        item {
+            val current = player
+            Crossfade(targetState = current != null, modifier = Modifier.animateContentSize(), label = "Carga del héroe") { loaded ->
+                if (!loaded) LinearProgressIndicator(Modifier.fillMaxWidth())
+                else if (current != null) HeroCard(current, streaks.firstOrNull()?.streakDays ?: 0) {
+                    draft = current.name
+                    editing = true
+                }
             }
-            delay(60_000)
+        }
+        if (!perms.usage || !perms.notif) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { PermissionCards(perms) }
+            }
+        }
+        item { HeroQuestSection("Rachas activas") }
+        item {
+            Crossfade(targetState = streaks.isEmpty(), modifier = Modifier.animateContentSize(), label = "Rachas activas") { empty ->
+                if (empty) {
+                    HeroQuestEmpty(Icons.Outlined.LocalFireDepartment, "Sin rachas activas", "Completa una misión para empezar una racha.")
+                } else {
+                    HeroQuestPanel {
+                        streaks.forEachIndexed { index, quest ->
+                            if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Outlined.LocalFireDepartment, null, tint = MaterialTheme.colorScheme.primary)
+                                Text(quest.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                                Text(streakDuration(quest.streakDays), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (limits.isNotEmpty()) {
+            item { HeroQuestSection("Uso de hoy") }
+            item {
+                HeroQuestPanel {
+                    limits.forEachIndexed { index, quest ->
+                        if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        HeroQuestUsage(quest.targetAppLabel ?: quest.title, usage[quest.id].takeIf { perms.usage }, quest.dailyLimitMinutes)
+                    }
+                }
+            }
         }
     }
-    val need = 100 * player.level
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    if (editing) {
+        AlertDialog(
+            onDismissRequest = { editing = false },
+            title = { Text("Cambiar nombre") },
+            text = {
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    label = { Text("Nombre del héroe") },
+                    supportingText = { Text("${draft.trim().length} / 24 caracteres") },
+                    isError = draft.trim().length > 24,
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = {
+                Button(
+                    modifier = Modifier.heightIn(min = 48.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.tertiary,
+                        contentColor = MaterialTheme.colorScheme.onTertiary,
+                    ),
+                    enabled = draft.trim().length in 1..24,
+                    onClick = {
+                        val name = draft.trim()
+                        editing = false
+                        scope.launch { repository.renamePlayer(name) }
+                    },
+                ) { Text("Guardar") }
+            },
+            dismissButton = { TextButton(onClick = { editing = false }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Cancelar") } },
+        )
+    }
+}
+
+@Composable
+private fun HeroCard(player: PlayerStats, streakDays: Int, onEdit: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
+
+    Column(Modifier.animateContentSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Surface(
+            color = CoverNavy,
+            contentColor = Color.White,
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
+        ) {
+            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val tile = Modifier.size(8.dp)
+                    val shape = MaterialTheme.shapes.extraSmall
+                    Box(tile.background(colors.secondary, shape))
+                    Box(tile.background(colors.tertiary, shape))
+                    Box(tile.background(colors.secondary, shape))
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(player.name, Modifier.semantics { heading() }, style = type.headlineLarge)
+                        Text(titleForLevel(player.level), color = CoverSubtitle, style = type.bodyLarge)
+                    }
+                    IconButton(onClick = onEdit, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
+                        Icon(Icons.Outlined.Edit, "Cambiar nombre")
+                    }
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HeroStat("Nivel", "${player.level}", Modifier.weight(1f))
+            HeroStat("Oro", "${player.gold}", Modifier.weight(1f), accented = true)
+        }
+        HeroMeter("Vida (HP)", player.hp, player.maxHp,
+            if (player.maxHp <= 0 || player.hp <= player.maxHp * 0.25f) colors.error else colors.secondary)
+        HeroMeter("Experiencia (XP)", player.xp, RpgRules.xpForLevel(player.level), colors.tertiary)
+        HeroStat("Mejor racha activa", streakDuration(streakDays), Modifier.fillMaxWidth(), accented = true)
+    }
+}
+
+@Composable
+private fun HeroStat(label: String, value: String, modifier: Modifier, accented: Boolean = false) {
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
+    Surface(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.medium,
+        color = colors.surfaceVariant,
+        contentColor = colors.onSurface,
     ) {
-        PermissionCards(perms)
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Emblem(player.level)
-                Spacer(Modifier.height(8.dp))
-                Text(player.name, style = MaterialTheme.typography.headlineMedium)
-                Text("${titleForLevel(player.level)} · Nivel ${player.level}", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(12.dp))
-                Bar("XP", player.xp, need, XpGreen)
-                Spacer(Modifier.height(8.dp))
-                Bar("HP", player.hp, player.maxHp, HpRed)
-                Spacer(Modifier.height(8.dp))
-                Text("🪙 ${player.gold} de oro", style = MaterialTheme.typography.titleMedium)
-            }
-        }
-        val streaks = quests.filter { it.streakDays > 0 }
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Rachas activas", style = MaterialTheme.typography.titleMedium)
-                if (streaks.isEmpty()) Text("Aún sin rachas. ¡Cumple una misión hoy!")
-                streaks.sortedByDescending { it.streakDays }.forEach {
-                    Text("🔥 ${it.streakDays} días · ${it.title}")
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(label, color = colors.onSurfaceVariant, style = type.labelLarge)
+            if (accented) {
+                Surface(color = colors.tertiary, contentColor = colors.onTertiary, shape = MaterialTheme.shapes.small) {
+                    Text(value, Modifier.padding(8.dp), style = type.titleLarge)
                 }
-            }
-        }
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Uso de hoy", style = MaterialTheme.typography.titleMedium)
-                if (limitQuests.isEmpty()) Text("Sin límites de apps activos.")
-                limitQuests.forEach { q ->
-                    val used = usage[q.targetPackage] ?: 0
-                    val f = if (q.dailyLimitMinutes > 0) used / q.dailyLimitMinutes.toFloat() else 0f
-                    Text("${q.targetAppLabel ?: q.title}: $used / ${q.dailyLimitMinutes} min")
-                    LinearProgressIndicator(
-                        progress = { f.coerceIn(0f, 1f) },
-                        color = usageColor(f),
-                        modifier = Modifier.fillMaxWidth().height(8.dp),
-                    )
-                }
+            } else {
+                Text(value, style = type.titleLarge, fontWeight = FontWeight.SemiBold)
             }
         }
     }
 }
 
 @Composable
-private fun Bar(label: String, value: Int, max: Int, color: Color) {
-    Column(Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(label, style = MaterialTheme.typography.labelLarge)
-            Text("$value / $max")
-        }
-        LinearProgressIndicator(
-            progress = { if (max > 0) (value / max.toFloat()).coerceIn(0f, 1f) else 0f },
-            color = color,
-            trackColor = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.fillMaxWidth().height(12.dp),
-        )
+private fun HeroMeter(label: String, value: Int, max: Int, color: Color) {
+    val colors = MaterialTheme.colorScheme
+    val type = MaterialTheme.typography
+    HeroQuestPanel {
+        Text(label, color = colors.onSurfaceVariant, style = type.labelLarge)
+        Text("$value / $max", style = type.bodyMedium)
+        val fraction = if (max > 0) value / max.toFloat() else 0f
+        HeroQuestMeter(fraction, color, label)
     }
 }

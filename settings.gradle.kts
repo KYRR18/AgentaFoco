@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "QuestLife"
+rootProject.name = "AgendaFoco"
 include(":app")

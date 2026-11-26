@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda Foco · Wireframes de pantallas</title>
+<style>
+:root{color-scheme:light;--ink:#232323;--line:#545454;--paper:#fff;--surface:#f6f6f6;--blue:#2564bd;font-family:"Comic Sans MS","Comic Neue",cursive,system-ui,sans-serif;color:var(--ink);background:#f1f1f1}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+main{max-width:1770px;margin:auto;padding:32px clamp(12px,2.7vw,46px) 44px}
+.definitions{position:absolute;width:0;height:0}
+.intro h1{font-size:clamp(2.5rem,5vw,4.25rem);letter-spacing:-.055em;line-height:1;margin:0 0 8px}
+.intro>p{margin:0;color:#424242}
+.overview{display:grid;grid-template-columns:minmax(0,2fr) minmax(265px,1fr);align-items:start;gap:22px;margin:22px 0 30px}
+.overview section{background:#fcfcfc;border:1.5px solid #5a5a5a;border-radius:2px 6px 3px 6px;padding:12px 16px}
+.overview h2,.secondary h2{margin:0 0 7px;font-size:1.3rem}
+.overview p{margin:6px 0;font-size:.88rem}
+.route{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;font-weight:bold}
+.route a{display:inline-block}
+.route a+a::before{content:"›";display:inline-block;margin-right:12px;text-decoration:none}
+.route a:last-child::after{content:none}
+.flows,.legend{display:grid;gap:5px;padding:0;margin:6px 0 0;list-style:none;font-size:.83rem;line-height:1.42}
+.flows{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 19px}
+.flows b,.flows span{display:block}
+.flows span{color:#4a4a4a}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend .mark{position:static;flex:none}
+.legend .meter{width:35px;flex:none;margin:0}
+.legend .button{margin:0}
+.legend .switch{margin:0}
+.legend .blue-sample{flex:none;border-radius:4px;width:28px;height:17px;background:var(--blue)}
+.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:19px}
+.sheet{min-width:0;scroll-margin-block:12px}
+.phone{position:relative;background:#ccc;padding:10px 9px 11px;border:2px solid var(--ink);border-radius:33px 32px 31px 34px;min-height:652px;display:flex;flex-direction:column}
+.phone::before,.phone::after{position:absolute;content:"";width:3px;background:#3d3d3d;border-radius:1px}
+.phone::before{left:-4px;top:86px;height:39px;box-shadow:0 44px #3d3d3d}
+.phone::after{right:-4px;top:107px;height:47px}
+.glass{position:relative;flex:1;background:var(--paper);border:1.5px solid #3a3a3a;border-radius:23px 23px 22px 25px;display:flex;flex-direction:column}
+.notch{position:absolute;z-index:2;top:-1px;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;gap:6px;width:40%;height:17px;background:#ccc;border:1.25px solid #393939;border-top:0;border-radius:0 0 11px 12px}
+.notch i{width:29px;height:4px;border:1px solid #444;border-radius:8px}
+.notch b{width:6px;height:6px;border-radius:50%;border:1px solid #444}
+.status{display:flex;justify-content:space-between;align-items:center;height:31px;flex:none;padding:0 10px;font:9px/1 system-ui,sans-serif}
+.status svg{width:42px;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;fill:none}
+.screen{flex:1 0 auto;display:flex;flex-direction:column;gap:8px;padding:3px 12px 21px 21px;font-size:12px;line-height:1.25}
+.screen h3,.screen h4,.screen p,.dialog p{margin:0}
+.screen h3{font-size:clamp(19px,1.5vw,24px);line-height:1.06;letter-spacing:-.04em}
+.screen h4{font-size:15px;margin-bottom:3px}
+.screen-title p{margin-top:5px;color:#454545}
+.annotated{position:relative;flex:none}
+.mark{position:absolute;z-index:1;left:-19px;top:4px;display:grid;place-items:center;width:17px;height:17px;border:1.25px solid #333;border-radius:48% 51% 49% 46%;background:white;font:700 10px/1 system-ui,sans-serif;color:var(--ink)}
+.panel{position:relative;padding:8px 9px;background:#fbfbfb;border-radius:3px 4px 5px 2px}
+.panel::before,.button::before,.phone-nav::before,.score>div::before,.field::before{content:"";position:absolute;inset:0;border:1.15px solid var(--line);border-radius:inherit;filter:url(#pencil);pointer-events:none}
+.panel p+p{margin-top:2px}
+.panel strong{font-size:1.06em}
+.compact{padding:5px 8px}
+.cover{background:#dedede}
+.tiles{display:flex;gap:4px;margin-bottom:5px}
+.tiles i{display:block;width:8px;height:8px;border:1px solid #555;background:#b0b0b0;border-radius:1px 2px}
+.tiles i:nth-child(2){background:#ececec}
+.cover .hero-name{font-size:21px;letter-spacing:-.045em}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.score>div{position:relative;background:#ededed;padding:4px 2px;text-align:center;border-radius:3px 4px}
+.score small,.score b{display:block}
+.score b{font-size:13px}
+.icon{width:16px;height:16px;flex:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.split{display:flex;align-items:center;gap:6px}
+.split>:first-child:not(.icon):not(.placeholder):not(.switch){flex:1}
+.split .icon+strong,.split .placeholder+div{flex:1}
+.icon-control{display:grid;place-items:center;flex:none;padding:3px;background:#f5f5f5;border:1px solid #777;border-radius:3px 5px 4px}
+.meter{height:8px;background:#f4f4f4;border:1px solid #585858;border-radius:1px 2px;margin-top:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(-50deg,#bababa 0 3px,#a9a9a9 3px 4px)}
+.button{position:relative;display:inline-block;padding:4px 7px;margin-top:4px;background:#e9e9e9;border-radius:4px 5px 3px 6px;white-space:normal;font-weight:700}
+.action .button{margin:0}
+.button.disabled{color:#565656;background:repeating-linear-gradient(-50deg,#f7f7f7 0 4px,#eaeaea 4px 5px)}
+.button.selected{background:#d0d0d0}
+.placeholder{display:inline-block;width:26px;height:26px;flex:none;border:1px solid #535353;background:linear-gradient(to bottom right,transparent 48%,#777 49%,#777 51%,transparent 52%),linear-gradient(to top right,#fafafa 48%,#777 49%,#777 51%,#fafafa 52%)}
+.coin-line,.series{display:flex;align-items:center;gap:4px}
+.series i{display:inline-block;width:10px;height:10px;border:1px solid #666;background:#c5c5c5}
+.series+.series i{background:#777}
+.muted{color:#494949}
+hr{border:0;border-top:1px solid #8a8a8a;margin:5px 0}
+.chart{display:block;width:100%;height:auto;max-height:81px;margin:3px 0}
+.chart text{font-size:8px;fill:#333}
+.gridline{fill:none;stroke:#aaa;stroke-dasharray:3 2;stroke-width:.6}
+.switch{width:28px;height:15px;margin-left:auto;flex:none;position:relative;border:1px solid #555;border-radius:18px;background:#e5e5e5}
+.switch::before{content:"";position:absolute;top:1px;left:1px;background:white;border:1px solid #555;border-radius:50%;width:11px;height:11px}
+.switch.on{background:#aaa}
+.switch.on::before{left:auto;right:1px}
+.permission{margin-top:4px}
+.text-action{display:block;font-size:11px;margin-top:5px;text-decoration:underline}
+.rules p{margin-top:4px}
+.phone-nav{position:relative;display:grid;grid-template-columns:.9fr 1fr .88fr 1.42fr .9fr;gap:2px;padding:5px 5px 7px;margin-top:auto;flex:none}
+.phone-nav::before{inset:0 5px auto;border-width:1px 0 0}
+.phone-nav .mark{top:-14px;left:4px}
+.phone-nav a{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:39px;gap:3px;font-size:clamp(7px,.66vw,10.5px);text-align:center;text-decoration:none;line-height:1.04;border-radius:5px 6px 4px 5px}
+.phone-nav a .icon{width:15px;height:15px}
+.phone-nav a.current{background:var(--blue);color:#fff}
+.sheet h2{font-size:1.25rem;margin:12px 0 6px}
+.notes{padding-left:21px;margin:0;font-size:.86rem;line-height:1.44}
+.notes li+li{margin-top:5px}
+.notes li::marker{font-weight:bold}
+.difference{font-size:.82rem;line-height:1.42;color:#414141;margin:10px 0 0;border-top:1px dashed #888;padding-top:8px}
+.secondary{border-top:1px solid #888;margin-top:28px;padding-top:15px}
+.secondary>p{margin:0 0 11px;font-size:.92rem;color:#424242}
+.dialogs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:13px}
+.dialog{padding:10px;font-size:.82rem}
+.dialog h3{margin:0 0 8px;font-size:1.03rem}
+.dialog-actions,.chips{display:flex;flex-wrap:wrap;gap:3px 5px}
+.dialog-actions{justify-content:flex-end;padding-top:3px}
+.field{position:relative;margin:5px 0;padding:4px 6px;border-radius:3px 4px;background:white}
+.field span{display:block;font-size:.72rem;color:#474747}
+.sources{font-size:.81rem;margin:16px 0 0}
+@media(max-width:1450px){.phones{grid-template-columns:repeat(3,minmax(0,1fr))}.phone{max-width:345px}.phone-nav a{font-size:10px}.dialogs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.overview{grid-template-columns:1fr}.dialogs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.phones,.dialogs,.flows{grid-template-columns:1fr}.phone{margin-inline:auto;width:100%}.sheet{max-width:390px;width:100%;margin-inline:auto}}
+</style>
+</head>
+<body>
+<svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="pencil" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="16" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<main>
+  <header class="intro"><h1>Agenda Foco</h1><p>Wireframes de pantallas · Los nombres de las apps, los valores y las fechas ilustran estados de ejemplo. Se muestran las pantallas de móvil en su orden de navegación.</p></header>
+  <div class="overview">
+    <section aria-labelledby="mapa"><h2 id="mapa">Mapa de navegación</h2>
+      <nav class="route" aria-label="Pestañas y pantallas en orden"><a href="#heroe">Héroe</a><a href="#misiones">Misiones</a><a href="#tienda">Tienda</a><a href="#estadisticas">Estadísticas</a><a href="#ajustes">Ajustes</a></nav>
+      <p>Héroe abre al iniciar. Atrás desde otra pestaña vuelve a Héroe. Por debajo de 360 dp, «Estadísticas» se abrevia como «Datos» en la barra. Desde 600 dp, la navegación pasa a un riel lateral. En el boceto, Shop precede a Agenda. En la app, Misiones precede a Tienda.</p>
+      <ul class="flows"><li><b><a href=#renombrar>Cambiar nombre</a></b><span>Lápiz de la portada en Héroe.</span> Edita «Nombre del héroe». El contador usa el texto sin espacios al inicio ni al final. «Guardar» requiere de 1 a 24 caracteres y «Cancelar» cierra el diálogo.</li><li><b><a href=#form-mision>Nueva misión / Editar misión</a></b><span>Botón «Nueva misión» u opción «Editar» en ⋮ en Misiones.</span> Los dos tipos tienen «Título» y «XP de recompensa». En «Límite de app», el buscador filtra apps instaladas. Al elegir una, la app puede rellenar el título vacío. El límite diario debe ser positivo y los chips fijan 15, 30, 60 o 120 min. Este tipo añade penalización de HP y un interruptor de notificaciones. «Guardar» valida y guarda. «Cancelar» cierra el diálogo.</li><li><b><a href=#eliminar>Eliminar misión / Eliminar recompensa</a></b><span>Opción «Eliminar» en ⋮ en Misiones o papelera en Tienda.</span> La confirmación pregunta si se debe eliminar el elemento y muestra su nombre. «Eliminar» confirma y «Cancelar» cierra el diálogo.</li><li><b><a href=#form-recompensa>Nueva recompensa</a></b><span>Botón «Nueva recompensa» en Tienda.</span> «Nombre» y «Precio en oro». «Crear» guarda con nombre y precio entero positivo. «Cancelar» cierra el diálogo.</li><li><b>Acceso de uso</b><span>Botón «Conceder acceso» en Héroe o Ajustes.</span> Abre la pantalla de acceso de uso de Android. Agenda Foco consulta de nuevo el permiso al regresar.</li><li><b>Notificaciones</b><span>«Permitir» en Héroe. «Permitir notificaciones» o «Abrir ajustes de notificaciones» en Ajustes.</span> Si Android requiere el permiso y falta, aparece la solicitud del sistema. Si el permiso ya existe o la versión de Android no lo requiere, se abren los ajustes de notificaciones de Agenda Foco. El enlace de Ajustes abre esa misma pantalla directamente.</li></ul>
+    </section>
+    <section aria-labelledby="leyenda"><h2 id="leyenda">Leyenda</h2>
+      <ul class="legend">
+        <li><span class="mark" aria-hidden="true">1</span> Número que remite a una nota bajo el teléfono</li>
+        <li><span class="placeholder" aria-hidden="true"></span> Recurso gráfico, aquí el emoji de una recompensa</li>
+        <li><span class="button ">Guardar</span> Acción</li>
+        <li><span class="button disabled">Canjear</span> Acción deshabilitada</li>
+        <li><div class="meter" aria-hidden="true"><i style="width:50%"></i></div> Barra de progreso o uso</li>
+        <li><span class="switch" aria-hidden="true"></span> Interruptor</li>
+        <li><span class="blue-sample" aria-hidden="true"></span> Pestaña seleccionada</li>
+      </ul>
+    </section>
+  </div>
+  <div class="phones"><article class="sheet" id="heroe" aria-labelledby="heroe-title">
+      <div class="phone">
+        <div class="glass">
+          <div class="status" aria-label="09:52 AM"><span>09:52 AM</span><svg viewBox="0 0 52 12" aria-hidden="true"><path d="M2 10V8m3 2V6m3 4V4m3 6V2m6 3q6-5 12 0m-10 2q4-4 8 0m-6 2q2-2 4 0m-2 1h.1M35 3h13v7H35zm14 2h2v3h-2"/><path d="M37 5h8v3h-8z" fill="currentColor"/></svg></div>
+          <div class="notch" aria-hidden="true"><i></i><b></b></div>
+          <div class="screen"><header class="screen-title"><h3>Héroe</h3></header><div class="annotated panel cover"><span class="mark" aria-hidden="true">1</span><div class="tiles"><i></i><i></i><i></i></div><div class="split"><div><b class="hero-name">Aventurero</b><p>Escudero</p></div><span class="icon-control" role="img" aria-label="Cambiar nombre"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 10 8-8 4 4-8 8H2zm6-6 4 4"/></svg></span></div></div><div class="annotated score"><span class="mark" aria-hidden="true">2</span><div><small>Nivel</small><b>3</b></div><div><small>Oro</small><b>84</b></div><div><small>Racha</small><b>3 días</b></div></div><div class="annotated panel compact"><span class="mark" aria-hidden="true">3</span><strong>Vida (HP)</strong><p>90 / 120</p><div class="meter" aria-hidden="true"><i style="width:75%"></i></div></div><div class="annotated panel compact"><span class="mark" aria-hidden="true">4</span><strong>Experiencia (XP)</strong><p>130 / 300</p><div class="meter" aria-hidden="true"><i style="width:43%"></i></div></div><div class="annotated panel compact"><span class="mark" aria-hidden="true">5</span><strong>Activa las notificaciones</strong><p>Recibe avisos al acercarte a un límite o superarlo.</p><span class="button ">Permitir</span></div><div class="annotated group"><span class="mark" aria-hidden="true">6</span><h4>Rachas activas</h4><div class="panel compact split"><span>Leer 30 minutos</span><span>3 días</span></div></div><div class="annotated group"><span class="mark" aria-hidden="true">7</span><h4>Uso de hoy</h4><div class="panel compact"><strong>YouTube</strong><p>32 / 60 min hoy</p><div class="meter" aria-hidden="true"><i style="width:53%"></i></div></div></div></div>
+          <nav class="phone-nav" aria-label="Pestañas de Héroe"><span class="mark" aria-hidden="true">8</span><a href="#heroe" class="current" aria-current="page"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4v4c0 3-3 5.5-6 6.5C5 13.5 2 11 2 8V4z"/></svg><span>Héroe</span></a><a href="#misiones"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m1 4 1.5 1.5L5 3m2 1.5h7M1 9l1.5 1.5L5 8m2 1.5h7M7 14h7"/></svg><span>Misiones</span></a><a href="#tienda"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v7h12V7M1 7l1-4h12l1 4c-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1-2 1-2 0zM6 14v-4h4v4"/></svg><span>Tienda</span></a><a href="#estadisticas"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V8h3v5M7 13V2h3v11m2 0V5h3v8M1 14h15"/></svg><span>Estadísticas</span></a><a href="#ajustes"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 2 1-1h2l1 2 2-1 2 2-1 2 2 1v2l-2 1 1 2-2 2-2-1-1 2H7l-1-2-2 1-2-2 1-2-2-1V7l2-1-1-2 2-2 2 1z"/><circle cx="8" cy="8" r="2.2"/></svg><span>Ajustes</span></a></nav>
+        </div>
+      </div>
+      <h2 id="heroe-title">Héroe</h2>
+      <ol class="notes"><li><b>Portada.</b> Nombre y título por nivel. El lápiz abre «Cambiar nombre».</li><li><b>Marcadores.</b> Nivel, oro y mejor racha entre misiones activas. Son datos de lectura.</li><li><b>Vida (HP).</b> Vida actual y máxima, con barra proporcional.</li><li><b>Experiencia (XP).</b> XP dentro del nivel y umbral del siguiente. La barra muestra el avance.</li><li><b>Permisos pendientes.</b> «Permitir» solicita notificaciones o abre sus ajustes. Si falta acceso de uso, «Conceder acceso» abre Ajustes de Android.</li><li><b>Rachas activas.</b> Misiones activas con racha positiva, de mayor a menor. Muestra «Sin rachas activas» cuando corresponde.</li><li><b>Uso de hoy.</b> Minutos y límite por misión de app activa. Sin permiso o lectura aparece «Sin medición hoy».</li><li><b>Barra inferior.</b> Cambia de pestaña. «Héroe» es la vista inicial y aparece seleccionada.</li></ol>
+      <p class="difference"><b>Frente al boceto.</b> La portada real usa una composición tipográfica con tres motivos cuadrados. El boceto de referencia muestra un avatar y varias tarjetas de títulos con progreso propio. La app muestra un título por nivel y añade HP, rachas activas, permisos pendientes y uso de hoy.</p>
+    </article><article class="sheet" id="misiones" aria-labelledby="misiones-title">
+      <div class="phone">
+        <div class="glass">
+          <div class="status" aria-label="09:52 AM"><span>09:52 AM</span><svg viewBox="0 0 52 12" aria-hidden="true"><path d="M2 10V8m3 2V6m3 4V4m3 6V2m6 3q6-5 12 0m-10 2q4-4 8 0m-6 2q2-2 4 0m-2 1h.1M35 3h13v7H35zm14 2h2v3h-2"/><path d="M37 5h8v3h-8z" fill="currentColor"/></svg></div>
+          <div class="notch" aria-hidden="true"><i></i><b></b></div>
+          <div class="screen"><header class="screen-title"><h3>Misiones</h3><p>Registra hábitos y pon límites diarios a tus apps.</p></header><div class="annotated action"><span class="mark" aria-hidden="true">1</span><span class="button ">+ Nueva misión</span></div><div class="annotated panel"><span class="mark" aria-hidden="true">2</span><div class="split"><div><strong>Límite de app</strong><p>Máx. en YouTube</p></div><small>01</small><span class="icon-control" role="img" aria-label="Opciones de misión"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="8" cy="13" r=".9"/></svg></span></div><p>+50 XP · −10 HP al superar el límite</p><p>Racha de 2 días</p><hr><strong>YouTube</strong><p>32 / 60 min hoy</p><div class="meter" aria-hidden="true"><i style="width:53%"></i></div></div><div class="annotated panel"><span class="mark" aria-hidden="true">3</span><div class="split"><div><strong>Hábito</strong><p>Leer 30 minutos</p></div><small>02</small><span class="icon-control" role="img" aria-label="Opciones de misión"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="8" cy="13" r=".9"/></svg></span></div><p>+50 XP · Racha de 3 días</p><hr><div class="meter" aria-hidden="true"><i style="width:0%"></i></div><span class="button ">Completar</span></div><div class="annotated panel"><span class="mark" aria-hidden="true">4</span><div class="split"><div><strong>Hábito</strong><p>Meditar</p></div><small>03</small><span class="icon-control" role="img" aria-label="Opciones de misión"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="8" cy="13" r=".9"/></svg></span></div><p>+50 XP</p><hr><div class="meter" aria-hidden="true"><i style="width:100%"></i></div><p>Completada hoy</p></div></div>
+          <nav class="phone-nav" aria-label="Pestañas de Misiones"><span class="mark" aria-hidden="true">5</span><a href="#heroe"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4v4c0 3-3 5.5-6 6.5C5 13.5 2 11 2 8V4z"/></svg><span>Héroe</span></a><a href="#misiones" class="current" aria-current="page"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m1 4 1.5 1.5L5 3m2 1.5h7M1 9l1.5 1.5L5 8m2 1.5h7M7 14h7"/></svg><span>Misiones</span></a><a href="#tienda"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v7h12V7M1 7l1-4h12l1 4c-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1-2 1-2 0zM6 14v-4h4v4"/></svg><span>Tienda</span></a><a href="#estadisticas"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V8h3v5M7 13V2h3v11m2 0V5h3v8M1 14h15"/></svg><span>Estadísticas</span></a><a href="#ajustes"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 2 1-1h2l1 2 2-1 2 2-1 2 2 1v2l-2 1 1 2-2 2-2-1-1 2H7l-1-2-2 1-2-2 1-2-2-1V7l2-1-1-2 2-2 2 1z"/><circle cx="8" cy="8" r="2.2"/></svg><span>Ajustes</span></a></nav>
+        </div>
+      </div>
+      <h2 id="misiones-title">Misiones</h2>
+      <ol class="notes"><li><b>Nueva misión.</b> Abre el formulario de creación. El tipo inicial es «Límite de app».</li><li><b>Límite de app (APP_LIMIT).</b> Muestra XP, penalización de HP, racha y uso frente al límite. Android mide el uso con permiso.</li><li><b>Hábito (HABIT).</b> «Completar» registra el hábito activo una vez al día. La barra pasa de vacía a llena.</li><li><b>Estado y opciones.</b> Se muestra «Completada hoy», «Límite superado hoy» o «En pausa» según el estado. El menú ⋮ ofrece Editar, Pausar o Reactivar y Eliminar en cada tarjeta.</li><li><b>Barra inferior.</b> Abre las otras pestañas. «Misiones» aparece seleccionada.</li></ol>
+      <p class="difference"><b>Frente al boceto.</b> La Agenda de la referencia usa horarios, duración y tickets de SMS. Misiones usa hábitos manuales y límites diarios por app. La edición, pausa y eliminación aparecen en el menú de cada tarjeta.</p>
+    </article><article class="sheet" id="tienda" aria-labelledby="tienda-title">
+      <div class="phone">
+        <div class="glass">
+          <div class="status" aria-label="09:52 AM"><span>09:52 AM</span><svg viewBox="0 0 52 12" aria-hidden="true"><path d="M2 10V8m3 2V6m3 4V4m3 6V2m6 3q6-5 12 0m-10 2q4-4 8 0m-6 2q2-2 4 0m-2 1h.1M35 3h13v7H35zm14 2h2v3h-2"/><path d="M37 5h8v3h-8z" fill="currentColor"/></svg></div>
+          <div class="notch" aria-hidden="true"><i></i><b></b></div>
+          <div class="screen"><header class="screen-title"><h3>Tienda</h3><p>Canjea el oro de tus misiones por recompensas que tú elijas.</p></header><div class="annotated panel"><span class="mark" aria-hidden="true">1</span><strong>Saldo</strong><p class="coin-line"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="5" ry="2.5"/><path d="M3 4v7c0 3 10 3 10 0V4M3 7c0 3 10 3 10 0"/></svg> 84 de oro disponible</p></div><div class="annotated action"><span class="mark" aria-hidden="true">2</span><span class="button ">+ Nueva recompensa</span></div><div class="annotated panel"><span class="mark" aria-hidden="true">3</span><div class="split"><span class="placeholder" role="img" aria-label="Marcador del emoji de la recompensa"></span><div><strong>30 min de videojuegos</strong><p>50 de oro</p></div><span class="icon-control" role="img" aria-label="Eliminar recompensa"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M7 7v4m2-4v4"/></svg></span></div><hr><p class="muted">Canjeada 1 vez</p><span class="button ">Canjear</span></div><div class="annotated panel"><span class="mark" aria-hidden="true">4</span><div class="split"><span class="placeholder" role="img" aria-label="Marcador del emoji de la recompensa"></span><div><strong>Tarde de cine</strong><p>100 de oro</p></div><span class="icon-control" role="img" aria-label="Eliminar recompensa"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M7 7v4m2-4v4"/></svg></span></div><hr><span class="button disabled">Canjear</span></div></div>
+          <nav class="phone-nav" aria-label="Pestañas de Tienda"><span class="mark" aria-hidden="true">5</span><a href="#heroe"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4v4c0 3-3 5.5-6 6.5C5 13.5 2 11 2 8V4z"/></svg><span>Héroe</span></a><a href="#misiones"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m1 4 1.5 1.5L5 3m2 1.5h7M1 9l1.5 1.5L5 8m2 1.5h7M7 14h7"/></svg><span>Misiones</span></a><a href="#tienda" class="current" aria-current="page"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v7h12V7M1 7l1-4h12l1 4c-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1-2 1-2 0zM6 14v-4h4v4"/></svg><span>Tienda</span></a><a href="#estadisticas"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V8h3v5M7 13V2h3v11m2 0V5h3v8M1 14h15"/></svg><span>Estadísticas</span></a><a href="#ajustes"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 2 1-1h2l1 2 2-1 2 2-1 2 2 1v2l-2 1 1 2-2 2-2-1-1 2H7l-1-2-2 1-2-2 1-2-2-1V7l2-1-1-2 2-2 2 1z"/><circle cx="8" cy="8" r="2.2"/></svg><span>Ajustes</span></a></nav>
+        </div>
+      </div>
+      <h2 id="tienda-title">Tienda</h2>
+      <ol class="notes"><li><b>Saldo.</b> Oro disponible para canjear. Muestra «Cargando saldo…» mientras llega el dato.</li><li><b>Nueva recompensa.</b> Abre un formulario de nombre y precio en oro.</li><li><b>Recompensa.</b> Emoji, nombre, precio y contador si ya se canjeó. «Canjear» descuenta oro y suma un canje. La papelera pide confirmación.</li><li><b>Saldo insuficiente.</b> «Canjear» aparece deshabilitado cuando el precio supera el saldo. El intento de canje informa el resultado con «Recompensa canjeada» u «Oro insuficiente».</li><li><b>Barra inferior.</b> Abre las otras pestañas. «Tienda» aparece seleccionada.</li></ol>
+      <p class="difference"><b>Frente al boceto.</b> La referencia agrupa tickets y artículos de avatar bajo un tendero. La app muestra recompensas personalizables en una lista, con saldo, precio, canje y eliminación. La caja con X representa el emoji de cada recompensa.</p>
+    </article><article class="sheet" id="estadisticas" aria-labelledby="estadisticas-title">
+      <div class="phone">
+        <div class="glass">
+          <div class="status" aria-label="09:52 AM"><span>09:52 AM</span><svg viewBox="0 0 52 12" aria-hidden="true"><path d="M2 10V8m3 2V6m3 4V4m3 6V2m6 3q6-5 12 0m-10 2q4-4 8 0m-6 2q2-2 4 0m-2 1h.1M35 3h13v7H35zm14 2h2v3h-2"/><path d="M37 5h8v3h-8z" fill="currentColor"/></svg></div>
+          <div class="notch" aria-hidden="true"><i></i><b></b></div>
+          <div class="screen"><header class="screen-title"><h3>Estadísticas</h3><p>Últimos 7 días</p></header><div class="annotated panel"><span class="mark" aria-hidden="true">1</span><strong>Tiempo en apps</strong><p>187 min en total</p><hr><svg class="chart" viewBox="0 0 244 64" role="img" aria-label="Valores diarios del 12 al 18. 22, 32, 15, 48, 29, 9, 32"><path d="M21 6q108-1 217 0M21 26q98 1 217 0" class="gridline"/><path d="M21 5 20 47l218 .5" fill="none" stroke="#4d4d4d"/><text x="2" y="10">48</text><text x="7" y="49">0</text><rect x="29" y="28.21" width="13" height="18.79" fill="#c5c5c5"/><rect x="60" y="19.67" width="13" height="27.33" fill="#c5c5c5"/><rect x="91" y="34.19" width="13" height="12.81" fill="#c5c5c5"/><rect x="122" y="6.0" width="13" height="41.0" fill="#c5c5c5"/><rect x="153" y="22.23" width="13" height="24.77" fill="#c5c5c5"/><rect x="184" y="39.31" width="13" height="7.69" fill="#c5c5c5"/><rect x="215" y="19.67" width="13" height="27.33" fill="#c5c5c5"/><text x="36" y="61" text-anchor="middle">12</text><text x="67" y="61" text-anchor="middle">13</text><text x="98" y="61" text-anchor="middle">14</text><text x="129" y="61" text-anchor="middle">15</text><text x="160" y="61" text-anchor="middle">16</text><text x="191" y="61" text-anchor="middle">17</text><text x="222" y="61" text-anchor="middle">18</text></svg><p class="muted">Uso registrado en misiones con límite de app.</p></div><div class="annotated panel"><span class="mark" aria-hidden="true">2</span><strong>Misiones</strong><p class="series"><i></i>Completadas · 8</p><p class="series"><i></i>Fallidas · 2</p><hr><svg class="chart" viewBox="0 0 244 64" role="img" aria-label="Valores diarios del 12 al 18. 1, 2, 1, 0, 1, 1, 2. 0, 0, 0, 1, 0, 1, 0"><path d="M21 6q108-1 217 0M21 26q98 1 217 0" class="gridline"/><path d="M21 5 20 47l218 .5" fill="none" stroke="#4d4d4d"/><text x="2" y="10">2</text><text x="7" y="49">0</text><rect x="29" y="26.5" width="8" height="20.5" fill="#c5c5c5"/><rect x="60" y="6.0" width="8" height="41.0" fill="#c5c5c5"/><rect x="91" y="26.5" width="8" height="20.5" fill="#c5c5c5"/><rect x="153" y="26.5" width="8" height="20.5" fill="#c5c5c5"/><rect x="184" y="26.5" width="8" height="20.5" fill="#c5c5c5"/><rect x="215" y="6.0" width="8" height="41.0" fill="#c5c5c5"/><rect x="131" y="26.5" width="8" height="20.5" fill="#777"/><rect x="193" y="26.5" width="8" height="20.5" fill="#777"/><text x="36" y="61" text-anchor="middle">12</text><text x="67" y="61" text-anchor="middle">13</text><text x="98" y="61" text-anchor="middle">14</text><text x="129" y="61" text-anchor="middle">15</text><text x="160" y="61" text-anchor="middle">16</text><text x="191" y="61" text-anchor="middle">17</text><text x="222" y="61" text-anchor="middle">18</text></svg></div><div class="annotated panel"><span class="mark" aria-hidden="true">3</span><strong>Balance semanal</strong><hr><p>+465 XP</p><p>+80 de oro</p><p>−20 HP</p></div></div>
+          <nav class="phone-nav" aria-label="Pestañas de Estadísticas"><span class="mark" aria-hidden="true">4</span><a href="#heroe"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4v4c0 3-3 5.5-6 6.5C5 13.5 2 11 2 8V4z"/></svg><span>Héroe</span></a><a href="#misiones"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m1 4 1.5 1.5L5 3m2 1.5h7M1 9l1.5 1.5L5 8m2 1.5h7M7 14h7"/></svg><span>Misiones</span></a><a href="#tienda"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v7h12V7M1 7l1-4h12l1 4c-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1-2 1-2 0zM6 14v-4h4v4"/></svg><span>Tienda</span></a><a href="#estadisticas" class="current" aria-current="page"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V8h3v5M7 13V2h3v11m2 0V5h3v8M1 14h15"/></svg><span>Estadísticas</span></a><a href="#ajustes"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 2 1-1h2l1 2 2-1 2 2-1 2 2 1v2l-2 1 1 2-2 2-2-1-1 2H7l-1-2-2 1-2-2 1-2-2-1V7l2-1-1-2 2-2 2 1z"/><circle cx="8" cy="8" r="2.2"/></svg><span>Ajustes</span></a></nav>
+        </div>
+      </div>
+      <h2 id="estadisticas-title">Estadísticas</h2>
+      <ol class="notes"><li><b>Tiempo en apps.</b> Suma semanal y barras diarias de minutos registrados en misiones con límite de app.</li><li><b>Misiones.</b> Totales y barras diarias de completadas y fallidas. La escala sube hasta el mayor valor diario de las series.</li><li><b>Balance semanal.</b> XP y oro ganados y HP perdidos durante el período. Los tres paneles son de lectura.</li><li><b>Barra inferior.</b> Abre las otras pestañas. La pestaña activa dice «Estadísticas» o «Datos» en móviles estrechos.</li></ol>
+      <p class="difference"><b>Frente al boceto.</b> La referencia muestra una tarta de uso de hoy y un registro de misiones. La app presenta dos gráficas de barras semanales y un balance de XP, oro y HP.</p>
+    </article><article class="sheet" id="ajustes" aria-labelledby="ajustes-title">
+      <div class="phone">
+        <div class="glass">
+          <div class="status" aria-label="09:52 AM"><span>09:52 AM</span><svg viewBox="0 0 52 12" aria-hidden="true"><path d="M2 10V8m3 2V6m3 4V4m3 6V2m6 3q6-5 12 0m-10 2q4-4 8 0m-6 2q2-2 4 0m-2 1h.1M35 3h13v7H35zm14 2h2v3h-2"/><path d="M37 5h8v3h-8z" fill="currentColor"/></svg></div>
+          <div class="notch" aria-hidden="true"><i></i><b></b></div>
+          <div class="screen"><header class="screen-title"><h3>Ajustes</h3></header><div class="annotated panel"><span class="mark" aria-hidden="true">1</span><div class="split"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4v4c0 3-3 5.5-6 6.5C5 13.5 2 11 2 8V4z"/></svg><strong>Modo guardián</strong><span class="switch" role="img" aria-label="Desactivado"></span></div><p>Revisa tus límites con mayor frecuencia mientras el modo esté activo.</p><p class="muted">Necesita acceso de uso para medir el tiempo en tus apps.</p></div><div class="annotated panel"><span class="mark" aria-hidden="true">2</span><strong>Permisos</strong><div class="permission"><b>Acceso de uso</b><p class="muted">Pendiente</p><span class="button ">Conceder acceso</span></div><hr><div class="permission"><b>Notificaciones</b><p class="muted">Pendiente</p><span class="button ">Permitir notificaciones</span><span class="text-action">Abrir ajustes de notificaciones</span></div></div><div class="annotated action"><span class="mark" aria-hidden="true">3</span><span class="button disabled">Revisar uso ahora</span></div><div class="annotated panel rules"><span class="mark" aria-hidden="true">4</span><strong>Reglas del reino</strong><p>Cumple tus misiones para ganar XP y oro y aumentar tu racha.</p><p>Si superas un límite diario, pierdes HP y se rompe la racha de esa misión.</p><p>Marca los hábitos como completados una vez al día.</p><p>Cada nivel requiere 100 × nivel de XP. Si la vida llega a cero, pierdes un nivel.</p></div></div>
+          <nav class="phone-nav" aria-label="Pestañas de Ajustes"><span class="mark" aria-hidden="true">5</span><a href="#heroe"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4v4c0 3-3 5.5-6 6.5C5 13.5 2 11 2 8V4z"/></svg><span>Héroe</span></a><a href="#misiones"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m1 4 1.5 1.5L5 3m2 1.5h7M1 9l1.5 1.5L5 8m2 1.5h7M7 14h7"/></svg><span>Misiones</span></a><a href="#tienda"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v7h12V7M1 7l1-4h12l1 4c-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1.5-3 1.5-4 0-1 1-2 1-2 0zM6 14v-4h4v4"/></svg><span>Tienda</span></a><a href="#estadisticas"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V8h3v5M7 13V2h3v11m2 0V5h3v8M1 14h15"/></svg><span>Estadísticas</span></a><a href="#ajustes" class="current" aria-current="page"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 2 1-1h2l1 2 2-1 2 2-1 2 2 1v2l-2 1 1 2-2 2-2-1-1 2H7l-1-2-2 1-2-2 1-2-2-1V7l2-1-1-2 2-2 2 1z"/><circle cx="8" cy="8" r="2.2"/></svg><span>Ajustes</span></a></nav>
+        </div>
+      </div>
+      <h2 id="ajustes-title">Ajustes</h2>
+      <ol class="notes"><li><b>Modo guardián.</b> El interruptor activa o desactiva la revisión frecuente. Si falta acceso de uso, aparece el aviso.</li><li><b>Permisos.</b> Cada fila indica «Concedido» o «Pendiente». Los botones pendientes abren Ajustes de Android o solicitan permiso de notificaciones.</li><li><b>Revisar uso ahora.</b> Lanza la comprobación de uso. Se habilita al conceder acceso de uso.</li><li><b>Reglas del reino.</b> Resume XP, oro, rachas, límite diario, HP, hábitos y niveles. Es un bloque de lectura.</li><li><b>Barra inferior.</b> Abre las otras pestañas. «Ajustes» aparece seleccionada.</li></ol>
+      <p class="difference"><b>Frente al boceto.</b> La referencia pone controles de horas de SMS, juego y vídeo y presenta los permisos como interruptores. La app muestra estados y accesos a Android. Cada límite diario se edita en su misión, en minutos.</p>
+    </article></div>
+  <section class="secondary" aria-labelledby="dialogos"><h2 id="dialogos">Diálogos de Agenda Foco</h2>
+    <p>«Nueva misión» ilustra un límite de app y «Editar misión» ilustra un hábito. Ambos tipos están disponibles al crear y editar.</p>
+    <div class="dialogs"><article class="panel dialog" id="renombrar"><h3>Cambiar nombre</h3><div class="field"><span>Nombre del héroe</span>Aventurero</div><p class="muted">10 / 24 caracteres</p><div class="dialog-actions"><span class="button ">Cancelar</span><span class="button ">Guardar</span></div></article><article class="panel dialog" id="form-mision"><h3>Nueva misión</h3><div class="field"><span>Título</span>Máx. en YouTube</div><div class="chips"><span class="button selected">Límite de app</span><span class="button ">Hábito</span></div><p>App elegida · YouTube</p><div class="field"><span>Buscar app</span>You</div><div class="panel compact split"><span>YouTube</span><span>✓</span></div><div class="field"><span>Límite diario (min)</span>60</div><div class="chips"><span class="button ">15 min</span><span class="button ">30 min</span><span class="button ">60 min</span><span class="button ">120 min</span></div><div class="field"><span>XP de recompensa</span>50</div><div class="field"><span>Penalización de HP</span>10</div><div class="split">Notificaciones<span class="switch on" role="img" aria-label="Activadas"></span></div><div class="dialog-actions"><span class="button ">Cancelar</span><span class="button ">Guardar</span></div></article><article class="panel dialog"><h3>Editar misión</h3><div class="field"><span>Título</span>Leer 30 minutos</div><div class="chips"><span class="button ">Límite de app</span><span class="button selected">Hábito</span></div><div class="field"><span>XP de recompensa</span>50</div><div class="dialog-actions"><span class="button ">Cancelar</span><span class="button ">Guardar</span></div></article><article class="panel dialog" id="form-recompensa"><h3>Nueva recompensa</h3><div class="field"><span>Nombre</span>Tarde de cine</div><div class="field"><span>Precio en oro</span>100</div><div class="dialog-actions"><span class="button ">Cancelar</span><span class="button ">Crear</span></div></article><article class="panel dialog" id="eliminar"><h3>Eliminar misión</h3><p>¿Eliminar «Leer 30 minutos»?</p><div class="dialog-actions"><span class="button ">Cancelar</span><span class="button ">Eliminar</span></div></article><article class="panel dialog"><h3>Eliminar recompensa</h3><p>¿Eliminar «Tarde de cine»?</p><div class="dialog-actions"><span class="button ">Cancelar</span><span class="button ">Eliminar</span></div></article></div>
+  </section>
+  <p class="sources">Fuente de contenido · Pantallas Compose, navegación, contratos y reglas RPG de Agenda Foco. Referencia visual · Boceto Balsamiq proporcionado.</p>
+</main>
+</body>
+</html>

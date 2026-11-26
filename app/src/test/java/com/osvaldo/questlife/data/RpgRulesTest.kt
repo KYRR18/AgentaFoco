@@ -6,6 +6,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RpgRulesTest {
+    @Test fun redeemAllowsExactBalance() {
+        val player = PlayerStats(gold = 50)
+        assertEquals(player.copy(gold = 0), RpgRules.applyRedeem(player, 50))
+    }
+
+    @Test fun redeemRejectsInsufficientGoldAndNegativeCosts() {
+        val player = PlayerStats(gold = 49)
+        assertEquals(null, RpgRules.applyRedeem(player, 50))
+        assertEquals(null, RpgRules.applyRedeem(player, -1))
+    }
     @Test fun xpForLevel() {
         assertEquals(100, RpgRules.xpForLevel(1))
         assertEquals(500, RpgRules.xpForLevel(5))
@@ -51,5 +61,11 @@ class RpgRulesTest {
     @Test fun defeatNeverBelowLevelOne() {
         val r = RpgRules.applyFail(PlayerStats(level = 1, hp = 5), 10)
         assertEquals(1, r.player.level)
+    }
+
+    @Test fun defeatCountsHpLostBeforeRecovery() {
+        val result = RpgRules.applyFail(PlayerStats(hp = 5), hpPenalty = 10)
+        assertEquals(5, result.hpLost)
+        assertEquals(50, result.player.hp)
     }
 }

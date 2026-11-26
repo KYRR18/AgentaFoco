@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/e4_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/layout_space_24">
+
+        <TextView
+            android:id="@+id/tv_quests_heading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/quests_heading"
+            style="@style/LayoutTitleScreen"
+            android:accessibilityHeading="true" />
+
+        <TextView
+            android:id="@+id/tv_quests_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:text="@string/quests_subtitle"
+            android:textColor="@color/e4_on_surface_variant"
+            android:textSize="@dimen/layout_text_14" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_new_quest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:text="@string/quests_new_button"
+            app:icon="@drawable/ic_add"
+            app:iconSize="@dimen/layout_size_18"
+            app:iconTint="@color/e4_navy"
+            style="@style/LayoutButtonPrimary" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_quests_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/e4_secondary"
+            app:trackColor="@color/e4_light_blue" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/panel_quests_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:visibility="gone"
+            style="@style/LayoutCard"
+            tools:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/layout_space_24">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_24"
+                    android:layout_height="@dimen/layout_size_24"
+                    android:contentDescription="@string/quests_heading"
+                    android:src="@drawable/ic_nav_misiones"
+                    app:tint="@color/e4_secondary"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/layout_size_0"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/layout_space_16"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quests_empty_title"
+                        android:textColor="@color/e4_secondary"
+                        style="@style/LayoutTitleSection" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/layout_space_8"
+                        android:text="@string/quests_empty_desc"
+                        android:textColor="@color/e4_on_surface_variant"
+                        android:textSize="@dimen/layout_text_14" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_quests"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_mision"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

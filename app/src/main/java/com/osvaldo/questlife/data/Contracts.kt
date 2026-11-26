@@ -42,7 +42,44 @@ interface QuestRepository {
     suspend fun completeQuest(id: Long)
     /** Marca misión fallada hoy (límite excedido): resta HP, rompe racha. Idempotente por día. */
     suspend fun failQuest(id: Long)
+
+    /** Cambia el nombre del jugador (trim, no vacío, máx. 24 caracteres; si no es válido no hace nada). */
+    suspend fun renamePlayer(name: String)
+
+    // --- Tienda de recompensas (gastar oro) ---
+    fun observeRewards(): Flow<List<Reward>>
+    suspend fun upsertReward(reward: Reward): Long
+    suspend fun deleteReward(id: Long)
+    /** Canjea una recompensa: resta su coste en oro. Devuelve false si no hay oro suficiente o no existe. */
+    suspend fun redeemReward(id: Long): Boolean
+
+    // --- Estadísticas ---
+    /** Últimos 7 días (de más antiguo a hoy, incluye días sin actividad con ceros). */
+    fun observeWeeklyStats(): Flow<List<DayStat>>
+    /** Guarda los minutos de uso de hoy de una misión APP_LIMIT (sobrescribe el valor del día). */
+    suspend fun recordUsage(questId: Long, epochDay: Long, minutes: Int)
+    /** Minutos registrados hoy por misión APP_LIMIT: questId -> minutos. */
+    fun observeTodayUsage(): Flow<Map<Long, Int>>
 }
+
+data class Reward(
+    val id: Long = 0,
+    val title: String,           // ej. "30 min de videojuegos"
+    val costGold: Int,
+    val emoji: String = "gift", // Icon key; column name retained for existing databases.
+    val timesRedeemed: Int = 0,
+)
+
+/** Resumen de un día. xpGained/goldGained suman misiones cumplidas; hpLost suma penalizaciones. */
+data class DayStat(
+    val epochDay: Long,
+    val completed: Int = 0,
+    val failed: Int = 0,
+    val xpGained: Int = 0,
+    val goldGained: Int = 0,
+    val hpLost: Int = 0,
+    val minutesUsed: Int = 0,    // suma de minutos de todas las misiones APP_LIMIT ese día
+)
 
 /** Lectura de uso por app. Implementación en usage/ (agente usage). */
 interface UsageReader {

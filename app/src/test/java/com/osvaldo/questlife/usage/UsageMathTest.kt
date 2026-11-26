@@ -29,4 +29,12 @@ class UsageMathTest {
         assertFalse(UsageMath.isEndOfDay(22))
         assertTrue(UsageMath.isEndOfDay(23))
     }
+
+    @Test fun dailyCompletionRequiresEndOfDayAndNoPreviousResult() {
+        assertTrue(UsageMath.canCompleteToday(23, AlertLevel.WARNING, false, false))
+        assertFalse(UsageMath.canCompleteToday(22, AlertLevel.NONE, false, false))
+        assertFalse(UsageMath.canCompleteToday(23, AlertLevel.EXCEEDED, false, false))
+        assertFalse(UsageMath.canCompleteToday(23, AlertLevel.NONE, true, false))
+        assertFalse(UsageMath.canCompleteToday(23, AlertLevel.NONE, false, true))
+    }
 }

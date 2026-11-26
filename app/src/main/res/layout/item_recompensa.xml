@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/layout_space_16"
+    style="@style/LayoutCard">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/layout_space_24">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/iv_reward_icon"
+                android:layout_width="@dimen/layout_size_40"
+                android:layout_height="@dimen/layout_size_40"
+                android:contentDescription="@string/layout_icon_reward"
+                android:src="@drawable/ic_reward_gift"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/tv_reward_title"
+                android:layout_width="@dimen/layout_size_0"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/layout_space_8"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:textColor="@color/e4_secondary"
+                app:layout_constraintEnd_toStartOf="@id/btn_reward_delete"
+                app:layout_constraintStart_toEndOf="@id/iv_reward_icon"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/layout_preview_reward_name"
+                style="@style/LayoutTitleSection" />
+
+            <TextView
+                android:id="@+id/tv_reward_cost"
+                android:layout_width="@dimen/layout_size_0"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/layout_space_8"
+                android:layout_marginTop="@dimen/layout_space_8"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:textColor="@color/e4_on_surface"
+                android:textSize="@dimen/layout_text_14"
+                app:layout_constraintEnd_toStartOf="@id/btn_reward_delete"
+                app:layout_constraintStart_toEndOf="@id/iv_reward_icon"
+                app:layout_constraintTop_toBottomOf="@id/tv_reward_title"
+                tools:text="@string/layout_preview_tv_reward_cost" />
+
+            <ImageButton
+                android:id="@+id/btn_reward_delete"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_touch_target_min"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/reward_delete_cd"
+                android:src="@drawable/ic_delete"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/e4_on_surface"
+                android:minWidth="@dimen/layout_touch_target_min"
+                android:minHeight="@dimen/layout_touch_target_min" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/layout_size_1"
+            android:layout_marginVertical="@dimen/layout_space_16"
+            android:background="@color/e4_outline_variant"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/tv_reward_times_redeemed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/layout_space_16"
+            android:textColor="@color/e4_on_surface_variant"
+            android:textSize="@dimen/layout_text_12"
+            tools:text="@string/layout_preview_tv_reward_times_redeemed" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_reward_redeem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/reward_redeem_button"
+            style="@style/LayoutButtonPrimary" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

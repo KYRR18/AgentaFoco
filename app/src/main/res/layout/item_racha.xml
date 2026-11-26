@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="@dimen/layout_space_8">
+
+    <ImageView
+        android:id="@+id/iv_streak_icon"
+        android:layout_width="@dimen/layout_size_24"
+        android:layout_height="@dimen/layout_size_24"
+        android:contentDescription="@string/layout_icon_streak"
+        android:src="@drawable/ic_fire"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/e4_amber"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/tv_streak_title"
+        android:layout_width="@dimen/layout_size_0"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/layout_space_8"
+        android:textColor="@color/e4_on_surface"
+        android:textSize="@dimen/layout_text_16"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/tv_streak_days"
+        app:layout_constraintStart_toEndOf="@id/iv_streak_icon"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="@string/layout_preview_quest_title" />
+
+    <TextView
+        android:id="@+id/tv_streak_days"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/e4_on_surface"
+        android:textSize="@dimen/layout_text_14"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="@string/layout_preview_tv_streak_days" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

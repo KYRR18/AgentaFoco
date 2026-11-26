@@ -25,4 +25,11 @@ object UsageMath {
         alertLevel(usedMinutes, limitMinutes) == AlertLevel.WARNING
 
     fun isEndOfDay(hourOfDay: Int): Boolean = hourOfDay >= 23
+
+    internal fun canCompleteToday(
+        hourOfDay: Int,
+        level: AlertLevel,
+        alreadyFailed: Boolean,
+        alreadyCompleted: Boolean,
+    ): Boolean = isEndOfDay(hourOfDay) && level != AlertLevel.EXCEEDED && !alreadyFailed && !alreadyCompleted
 }

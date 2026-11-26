@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/layout_space_16"
+    style="@style/LayoutCard">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/layout_space_24">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/iv_quest_type_icon"
+                android:layout_width="@dimen/layout_size_24"
+                android:layout_height="@dimen/layout_size_24"
+                android:contentDescription="@string/layout_icon_app_usage"
+                android:src="@drawable/ic_phone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/e4_secondary"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/tv_quest_type"
+                android:layout_width="@dimen/layout_size_0"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/layout_space_8"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:text="@string/quest_type_app_limit"
+                android:textColor="@color/e4_secondary"
+                app:layout_constraintEnd_toStartOf="@id/tv_quest_position"
+                app:layout_constraintStart_toEndOf="@id/iv_quest_type_icon"
+                app:layout_constraintTop_toTopOf="parent"
+                style="@style/LayoutTitleSection" />
+
+            <TextView
+                android:id="@+id/tv_quest_title"
+                android:layout_width="@dimen/layout_size_0"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/layout_space_8"
+                android:layout_marginTop="@dimen/layout_space_8"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:textColor="@color/e4_on_surface"
+                android:textSize="@dimen/layout_text_16"
+                app:layout_constraintEnd_toStartOf="@id/tv_quest_position"
+                app:layout_constraintStart_toEndOf="@id/iv_quest_type_icon"
+                app:layout_constraintTop_toBottomOf="@id/tv_quest_type"
+                tools:text="@string/layout_preview_tv_quest_title" />
+
+            <TextView
+                android:id="@+id/tv_quest_position"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/layout_space_8"
+                android:textColor="@color/e4_on_surface_variant"
+                android:textSize="@dimen/layout_text_11"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btn_quest_menu"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/layout_preview_tv_quest_position"
+                style="@style/LayoutTitleSection" />
+
+            <ImageButton
+                android:id="@+id/btn_quest_menu"
+                android:layout_width="@dimen/layout_touch_target_min"
+                android:layout_height="@dimen/layout_touch_target_min"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/quest_options"
+                android:src="@drawable/ic_more_vert"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/e4_on_surface"
+                android:minWidth="@dimen/layout_touch_target_min"
+                android:minHeight="@dimen/layout_touch_target_min" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/tv_quest_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:textColor="@color/e4_on_surface"
+            android:textSize="@dimen/layout_text_14"
+            tools:text="@string/layout_preview_tv_quest_meta" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/layout_size_1"
+            android:layout_marginVertical="@dimen/layout_space_16"
+            android:background="@color/e4_outline_variant"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/tv_quest_usage_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/quest_usage_fallback"
+            android:textColor="@color/e4_secondary"
+            style="@style/LayoutTitleSection" />
+
+        <TextView
+            android:id="@+id/tv_quest_usage_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:textColor="@color/e4_on_surface_variant"
+            android:textSize="@dimen/layout_text_12"
+            tools:text="@string/layout_preview_tv_usage_summary" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_quest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:max="100"
+            android:progress="42"
+            app:indicatorColor="@color/e4_secondary"
+            app:trackColor="@color/e4_light_blue"
+            app:trackCornerRadius="@dimen/layout_radius_5"
+            app:trackThickness="@dimen/layout_size_9" />
+
+        <TextView
+            android:id="@+id/tv_quest_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:text="@string/quest_completed_today"
+            android:textColor="@color/e4_secondary"
+            android:textSize="@dimen/layout_text_14"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_quest_complete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:text="@string/quest_complete_button"
+            style="@style/LayoutButtonPrimary" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

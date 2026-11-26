@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/e4_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/layout_space_24">
+
+        <TextView
+            android:id="@+id/tv_stats_heading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/stats_heading"
+            style="@style/LayoutTitleScreen"
+            android:accessibilityHeading="true" />
+
+        <TextView
+            android:id="@+id/tv_stats_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_8"
+            android:text="@string/stats_subtitle"
+            android:textColor="@color/e4_on_surface_variant"
+            android:textSize="@dimen/layout_text_14" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_stats_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/e4_secondary"
+            app:trackColor="@color/e4_light_blue" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/panel_stats_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            android:visibility="gone"
+            style="@style/LayoutCard"
+            tools:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/layout_space_24">
+
+                <ImageView
+                    android:layout_width="@dimen/layout_size_24"
+                    android:layout_height="@dimen/layout_size_24"
+                    android:contentDescription="@string/stats_heading"
+                    android:src="@drawable/ic_nav_estadisticas"
+                    app:tint="@color/e4_secondary"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/layout_size_0"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/layout_space_16"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stats_empty_title"
+                        android:textColor="@color/e4_secondary"
+                        style="@style/LayoutTitleSection" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/layout_space_8"
+                        android:text="@string/stats_empty_desc"
+                        android:textColor="@color/e4_on_surface_variant"
+                        android:textSize="@dimen/layout_text_14" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Card 1: App Time -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_stats_app_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            style="@style/LayoutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/layout_space_24">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_app_time_title"
+                    android:textColor="@color/e4_secondary"
+                    style="@style/LayoutTitleSection" />
+
+                <TextView
+                    android:id="@+id/tv_stats_app_time_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:textColor="@color/e4_on_surface"
+                    android:textSize="@dimen/layout_text_16"
+                    tools:text="@string/layout_preview_tv_stats_app_time_total" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/layout_size_1"
+                    android:layout_marginVertical="@dimen/layout_space_16"
+                    android:background="@color/e4_outline_variant"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:id="@+id/chart_app_time_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/layout_size_112"
+                        android:layout_marginEnd="@dimen/layout_space_8"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_chart_app_time_max"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/e4_on_surface_variant"
+                            android:textSize="@dimen/layout_text_12"
+                            tools:text="@string/layout_preview_daily_limit" />
+
+                        <View
+                            android:layout_width="@dimen/layout_size_0"
+                            android:layout_height="@dimen/layout_size_0"
+                            android:layout_weight="1"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stats_chart_zero"
+                            android:textColor="@color/e4_on_surface_variant"
+                            android:textSize="@dimen/layout_text_12" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="@dimen/layout_size_0"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:id="@+id/chart_app_time_canvas"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/layout_size_112"
+                            android:background="@color/e4_surface" />
+
+                        <LinearLayout
+                            android:id="@+id/chart_app_time_days"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/layout_space_8"
+                            android:orientation="horizontal" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:text="@string/stats_app_time_caption"
+                    android:textColor="@color/e4_on_surface_variant"
+                    android:textSize="@dimen/layout_text_12" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Card 2: Quests -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_stats_quests"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            style="@style/LayoutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/layout_space_24">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_quests_title"
+                    android:textColor="@color/e4_secondary"
+                    style="@style/LayoutTitleSection" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="@dimen/layout_size_10"
+                        android:layout_height="@dimen/layout_size_10"
+                        android:background="@color/e4_secondary"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/tv_stats_completed_legend"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/layout_space_8"
+                        android:text="@string/stats_quests_completed"
+                        android:textColor="@color/e4_on_surface"
+                        android:textSize="@dimen/layout_text_14"
+                        tools:text="@string/layout_preview_tv_stats_completed_legend"
+                        style="@style/LayoutTitleSection" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_8"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="@dimen/layout_size_10"
+                        android:layout_height="@dimen/layout_size_10"
+                        android:background="@color/e4_error"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/tv_stats_failed_legend"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/layout_space_8"
+                        android:text="@string/stats_quests_failed"
+                        android:textColor="@color/e4_on_surface"
+                        android:textSize="@dimen/layout_text_14"
+                        tools:text="@string/layout_preview_tv_stats_failed_legend"
+                        style="@style/LayoutTitleSection" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/layout_size_1"
+                    android:layout_marginVertical="@dimen/layout_space_16"
+                    android:background="@color/e4_outline_variant"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:id="@+id/chart_quests_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/layout_size_112"
+                        android:layout_marginEnd="@dimen/layout_space_8"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_chart_quests_max"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/e4_on_surface_variant"
+                            android:textSize="@dimen/layout_text_12"
+                            tools:text="@string/layout_preview_tv_chart_quests_max" />
+
+                        <View
+                            android:layout_width="@dimen/layout_size_0"
+                            android:layout_height="@dimen/layout_size_0"
+                            android:layout_weight="1"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/stats_chart_zero"
+                            android:textColor="@color/e4_on_surface_variant"
+                            android:textSize="@dimen/layout_text_12" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="@dimen/layout_size_0"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <FrameLayout
+                            android:id="@+id/chart_quests_canvas"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/layout_size_112"
+                            android:background="@color/e4_surface" />
+
+                        <LinearLayout
+                            android:id="@+id/chart_quests_days"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/layout_space_8"
+                            android:orientation="horizontal" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Card 3: Weekly Balance -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_stats_balance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/layout_space_16"
+            style="@style/LayoutCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/layout_space_24">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stats_balance_title"
+                    android:textColor="@color/e4_secondary"
+                    style="@style/LayoutTitleSection" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/layout_size_1"
+                    android:layout_marginVertical="@dimen/layout_space_16"
+                    android:background="@color/e4_outline_variant"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="@dimen/layout_size_8"
+                        android:layout_height="@dimen/layout_size_8"
+                        android:background="@color/e4_amber"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/tv_stats_xp_gained"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/layout_space_8"
+                        android:textColor="@color/e4_on_surface"
+                        android:textSize="@dimen/layout_text_16"
+                        tools:text="@string/layout_preview_tv_stats_xp_gained" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="@dimen/layout_size_8"
+                        android:layout_height="@dimen/layout_size_8"
+                        android:background="@color/e4_amber"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/tv_stats_gold_gained"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/layout_space_8"
+                        android:textColor="@color/e4_on_surface"
+                        android:textSize="@dimen/layout_text_16"
+                        tools:text="@string/layout_preview_tv_stats_gold_gained" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_stats_hp_lost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/layout_space_16"
+                    android:textColor="@color/e4_on_surface"
+                    android:textSize="@dimen/layout_text_16"
+                    tools:text="@string/layout_preview_tv_stats_hp_lost" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
